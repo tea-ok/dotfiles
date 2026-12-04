@@ -28,6 +28,7 @@
   # Ignore the unreliable onboard Intel AX210 Bluetooth so only the USB dongle is used.
   services.udev.extraRules = ''
     ACTION=="add", SUBSYSTEM=="usb", ENV{DEVTYPE}=="usb_device", ATTR{idVendor}=="8087", ATTR{idProduct}=="0032", ATTR{authorized}="0"
+    ACTION=="add", SUBSYSTEM=="usb", ENV{DEVTYPE}=="usb_device", ATTR{idVendor}=="046d", ATTR{idProduct}=="c547", ATTR{power/wakeup}="disabled"
   '';
   services.hardware.openrgb.enable = true;
   services.keyd = {
