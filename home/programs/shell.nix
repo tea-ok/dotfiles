@@ -83,12 +83,15 @@
         bindkey '^p' history-search-backward
         bindkey '^n' history-search-forward
 
-        if (( $+widgets[fzf-history-widget] )); then
-          bindkey -M emacs '^R' fzf-history-widget
-          bindkey -M viins '^R' fzf-history-widget
-          bindkey -M vicmd '^R' fzf-history-widget
-        fi
+        # zsh-vi-mode initializes at the first prompt and rebinds viins ^R to the
+        # plain history search, so fzf's binding must be restored after that.
+        function zvm_after_init() {
+          if (( $+widgets[fzf-history-widget] )); then
+            zvm_bindkey viins '^R' fzf-history-widget
+          fi
+        }
 
+        # vicmd/visual bindings are applied lazily, on first entry to normal mode.
         function zvm_after_lazy_keybindings() {
           zvm_bindkey vicmd 'H' vi-first-non-blank
           zvm_bindkey vicmd 'L' vi-end-of-line
@@ -96,7 +99,6 @@
           zvm_bindkey visual 'L' vi-end-of-line
 
           if (( $+widgets[fzf-history-widget] )); then
-            zvm_bindkey viins '^R' fzf-history-widget
             zvm_bindkey vicmd '^R' fzf-history-widget
           fi
         }
