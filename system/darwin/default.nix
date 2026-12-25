@@ -21,7 +21,6 @@
   nixpkgs.hostPlatform = "aarch64-darwin";
 
   environment.systemPackages = with pkgs; [
-    karabiner-elements
     ghostty-bin
     neovide
     proton-vpn
@@ -69,6 +68,7 @@
     taps = builtins.attrNames config.nix-homebrew.taps;
     casks = [
       "zed"
+      "karabiner-elements"
     ];
     masApps = {
       "WhatsApp" = 310633997;
