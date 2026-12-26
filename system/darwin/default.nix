@@ -20,6 +20,24 @@
   nixpkgs.config.allowUnfree = true;
   nixpkgs.hostPlatform = "aarch64-darwin";
 
+  # gitstatus's libgit2 fork (used by powerlevel10k) fails to build with Clang 23.
+  # Drop this once nixpkgs builds it again.
+  nixpkgs.overlays = [
+    (final: prev: {
+      gitstatus = prev.gitstatus.override {
+        callPackage = path: args:
+          (prev.callPackage path args).overrideAttrs (old: {
+            env = (old.env or { }) // {
+              NIX_CFLAGS_COMPILE = toString [
+                (old.env.NIX_CFLAGS_COMPILE or "")
+                "-Wno-error=incompatible-pointer-types"
+              ];
+            };
+          });
+      };
+    })
+  ];
+
   environment.systemPackages = with pkgs; [
     ghostty-bin
     neovide
